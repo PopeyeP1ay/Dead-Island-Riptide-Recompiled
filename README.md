@@ -12,7 +12,16 @@ An unofficial project bringing the original Xbox 360 edition of **Dead Island: R
 
 **Windows x64 gameplay has been achieved, including the opening ship level. Android ARM64 now reaches the original menu and early gameplay using NativeXRenderer / DiligentCore Vulkan. Rendering corruption and low frame rates remain unresolved.**
 
-[Development roadmap](DEVELOPMENT.md) · [Releases](https://github.com/PopeyeP1ay/Dead-Island-Riptide-Recompiled/releases) · [Report an issue](https://github.com/PopeyeP1ay/Dead-Island-Riptide-Recompiled/issues)
+[Android testing guide](docs/ANDROID_TESTING.md) · [Development roadmap](DEVELOPMENT.md) · [Contribute](CONTRIBUTING.md) · [Releases](https://github.com/PopeyeP1ay/Dead-Island-Riptide-Recompiled/releases) · [Report an issue](https://github.com/PopeyeP1ay/Dead-Island-Riptide-Recompiled/issues)
+
+## Project status
+
+| Release track | Current state |
+| --- | --- |
+| Android v0.1 Alpha | APK048 selected for pre-release testing |
+| Windows development | Opening level reached |
+| Public source | Publication and license review pending |
+| Community help | [Rendering and performance investigation #1](https://github.com/PopeyeP1ay/Dead-Island-Riptide-Recompiled/issues/1) |
 
 ## Highlights
 
@@ -23,6 +32,11 @@ An unofficial project bringing the original Xbox 360 edition of **Dead Island: R
 - No Steam client, Wine, Winlator or PC streaming required for the tested Windows build.
 - Experimental standalone Android ARM64 version with touchscreen controls, game-folder selection and configurable graphics.
 
+## Screenshots
+
+<!-- launcher-screenshot -->
+Launcher screenshot pending upload.
+
 ## Platform status
 
 | Platform | Architecture | Graphics | Status |
@@ -31,7 +45,7 @@ An unofficial project bringing the original Xbox 360 edition of **Dead Island: R
 | Windows | x86-64 | Direct3D 12 | Initial rendering verified |
 | Android | ARM64 | NativeXRenderer / Vulkan | Early gameplay; flicker and low FPS |
 
-## Verified development build
+## Verified Windows development build
 
 | Item | Result |
 | --- | --- |
@@ -74,6 +88,24 @@ Android now boots and reaches early gameplay on a HONOR X6c (Mali-G52 MC2). The 
 We welcome contributions to render-target ownership, depth/resolve handling, vertex/index upload synchronization, shader translation and safe workload reductions. Source and build material should be published only after review for third-party licenses and proprietary game content.
 
 Follow the [development roadmap](DEVELOPMENT.md) for technical milestones and known limitations.
+
+## Technical architecture
+
+```mermaid
+flowchart TD
+    A[Original Xbox 360 game input] --> B[ReXGlue static recompilation]
+    B --> C[Native ARM64 execution]
+    C --> D[NativeXRenderer]
+    D --> E[DiligentCore Vulkan]
+    E --> F[Android native window]
+    G[Android launcher and touch controls] --> C
+```
+
+Conceptual overview of the Android development path. This is not a complete build specification.
+
+## Contributing
+
+Renderer developers, Vulkan specialists and Android testers are welcome. See the [contribution guide](CONTRIBUTING.md) and [open issues](https://github.com/PopeyeP1ay/Dead-Island-Riptide-Recompiled/issues). Please provide reproducible test results rather than unverified performance claims.
 
 ## Credits
 
