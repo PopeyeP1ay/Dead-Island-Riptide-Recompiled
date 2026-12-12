@@ -4,13 +4,13 @@
 
 ![Windows](https://img.shields.io/badge/Windows-x64-0078D4?logo=windows)
 ![Vulkan](https://img.shields.io/badge/Vulkan-Verified-AC162C?logo=vulkan)
-![Android](https://img.shields.io/badge/Android-ARM64_in_development-3DDC84?logo=android)
+![Android](https://img.shields.io/badge/Android-ARM64_experimental-3DDC84?logo=android)
 ![Status](https://img.shields.io/badge/Development-Early_gameplay-22863A)
 ![SDK](https://img.shields.io/badge/ReXGlue-0.14.0-555555)
 
 An unofficial project bringing the original Xbox 360 edition of **Dead Island: Riptide (2013)** to modern hardware through static recompilation. The original PowerPC game code is translated into native machine code using ReXGlue, with the Xbox 360 Xenos graphics pipeline translated to modern graphics APIs.
 
-**Windows x64 gameplay has been achieved, including the opening ship level. Android ARM64 with Vulkan is the next major target.**
+**Windows x64 gameplay has been achieved, including the opening ship level. Android ARM64 now reaches the original menu and early gameplay using NativeXRenderer / DiligentCore Vulkan. Rendering corruption and low frame rates remain unresolved.**
 
 [Development roadmap](DEVELOPMENT.md) · [Releases](https://github.com/PopeyeP1ay/Dead-Island-Riptide-Recompiled/releases) · [Report an issue](https://github.com/PopeyeP1ay/Dead-Island-Riptide-Recompiled/issues)
 
@@ -21,7 +21,7 @@ An unofficial project bringing the original Xbox 360 edition of **Dead Island: R
 - Original main menu and offline campaign gameplay.
 - Keyboard and mouse input through virtual Xbox controller mapping.
 - No Steam client, Wine, Winlator or PC streaming required for the tested Windows build.
-- Planned standalone Android ARM64 version with touchscreen controls.
+- Experimental standalone Android ARM64 version with touchscreen controls, game-folder selection and configurable graphics.
 
 ## Platform status
 
@@ -29,7 +29,7 @@ An unofficial project bringing the original Xbox 360 edition of **Dead Island: R
 | --- | --- | --- | --- |
 | Windows | x86-64 | Vulkan | Opening level playable |
 | Windows | x86-64 | Direct3D 12 | Initial rendering verified |
-| Android | ARM64 | Vulkan | Planned / in development |
+| Android | ARM64 | NativeXRenderer / Vulkan | Early gameplay; flicker and low FPS |
 
 ## Verified development build
 
@@ -67,7 +67,11 @@ The tested development configuration maps keyboard and mouse input to Xbox contr
 
 ## Android ARM64
 
-The Android version will build on the working recompilation and recovered control flow. The goal is a standalone ARM64 APK with native Vulkan presentation, touchscreen controls, configurable settings and a game folder picker. The initial performance target is 30 FPS where hardware permits; no Android performance result or compatibility claim has been established yet.
+Android now boots and reaches early gameplay on a HONOR X6c (Mali-G52 MC2). The experimental renderer uses NativeXRenderer with DiligentCore Vulkan, alongside the ReXGlue runtime. The launcher includes resolution, filtering, upscaling, threading, caching and other performance controls.
+
+**Help wanted:** intermittent missing/flickering geometry and low FPS remain the primary blockers. Earlier gameplay observations were approximately 1–6 FPS even at 256×144 internal resolution; this is not a controlled benchmark. The 20–30 FPS target is not yet achieved. Device-specific results may vary. APK053 was built, signed and installed; subsequent launcher corrections are development changes, not a verified stable release.
+
+We welcome contributions to render-target ownership, depth/resolve handling, vertex/index upload synchronization, shader translation and safe workload reductions. Source and build material should be published only after review for third-party licenses and proprietary game content.
 
 Follow the [development roadmap](DEVELOPMENT.md) for technical milestones and known limitations.
 
@@ -76,7 +80,8 @@ Follow the [development roadmap](DEVELOPMENT.md) for technical milestones and kn
 - **Techland** — original game and engine.
 - **Deep Silver** — original publisher.
 - **[ReXGlue contributors](https://github.com/rexglue/rexglue-sdk)** — static recompilation SDK, runtime and graphics backends.
-- **[POPEYEPLAY](https://github.com/PopeyeP1ay)** — Riptide-specific recompilation, control-flow recovery, compatibility work, testing and planned Android adaptation.
+- **[NativeXRenderer](https://github.com/ElGuslml/NativeXRenderer)** and DiligentCore contributors — native graphics translation and Vulkan rendering infrastructure.
+- **[POPEYEPLAY](https://github.com/PopeyeP1ay)** — Riptide-specific recompilation, control-flow recovery, compatibility work, Android adaptation and testing.
 
 ## Disclaimer
 
