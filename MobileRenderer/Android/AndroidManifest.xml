@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.popeyeplay.mobilerenderer"
+    android:versionCode="1" android:versionName="MobileRenderer001" android:installLocation="auto">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35" />
+    <uses-feature android:name="android.hardware.vulkan.version" android:version="0x00401000" android:required="true" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <application android:label="Riptide Mobile Renderer" android:allowBackup="false"
+        android:hardwareAccelerated="true" android:theme="@android:style/Theme.Material.NoActionBar">
+        <activity android:name="com.popeyeplay.mobilerenderer.MobileRendererActivity"
+            android:screenOrientation="landscape" android:alwaysRetainTaskState="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode"
+            android:exported="true" android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

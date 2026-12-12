@@ -30,3 +30,26 @@ endif ()
 
 rexglue_setup_target(Riptide)
 target_link_libraries(Riptide PRIVATE Riptide_common)
+
+# The mobile NativeXRenderer experiment is opt-in and lives in a separate build
+# directory. The released Xenos configuration remains the default.
+option(RIPTIDE_BUILD_NATIVE_X_EXPERIMENT "Build the isolated MobileRenderer NativeXRenderer backend" OFF)
+option(RIPTIDE_NATIVE_X_TRACE "Enable a short XDK call trace in the experimental NativeX APK" OFF)
+if (RIPTIDE_BUILD_NATIVE_X_EXPERIMENT)
+  add_subdirectory("${CMAKE_CURRENT_LIST_DIR}/../../MobileRenderer" mobile-renderer)
+  target_link_libraries(Riptide_common PRIVATE native_x_renderer)
+  target_compile_definitions(Riptide_common PRIVATE RIPTIDE_MOBILE_RENDERER_EXPERIMENT=1)
+  target_link_libraries(Riptide PRIVATE native_x_renderer riptide_mobile_renderer_platform)
+  target_compile_definitions(Riptide PRIVATE RIPTIDE_MOBILE_RENDERER_EXPERIMENT=1)
+
+  # The SDK may also have created the Android game target while it was added
+  # above. Link the same isolated renderer into that target, without changing
+  # the normal Android/Xenos build when the experiment is off.
+  if (TARGET RiptideAndroid)
+    target_link_libraries(RiptideAndroid PRIVATE native_x_renderer riptide_mobile_renderer_platform)
+    target_compile_definitions(RiptideAndroid PRIVATE RIPTIDE_MOBILE_RENDERER_EXPERIMENT=1)
+    if (RIPTIDE_NATIVE_X_TRACE)
+      target_compile_definitions(RiptideAndroid PRIVATE RIPTIDE_NATIVE_X_TRACE=1)
+    endif ()
+  endif ()
+endif ()

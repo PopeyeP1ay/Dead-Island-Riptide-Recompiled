@@ -1,0 +1,10 @@
+function(embed_spirv input symbol)
+  file(READ "${input}" _hex HEX)
+  string(REGEX REPLACE "(..)" "0x\\1," _bytes "${_hex}")
+  file(APPEND "${OUT}" "alignas(4) inline constexpr unsigned char ${symbol}[] = {${_bytes}};\n")
+endfunction()
+
+file(WRITE "${OUT}" "#pragma once\nnamespace mobile_renderer::shaders {\n")
+embed_spirv("${VERT}" kTexturedVertex)
+embed_spirv("${FRAG}" kTexturedFragment)
+file(APPEND "${OUT}" "}\n")
