@@ -24,21 +24,37 @@ The affected guest function was `0x83094AD8`; the recovered indirect branch was 
 - [ ] Performance benchmarks and compatibility testing on other GPUs
 - [ ] Document reproducible local builds and publish distributable project files
 
-## Android ARM64 roadmap
+## Android ARM64 roadmap — December 12, 2026
 
-- [ ] Audit ReXGlue runtime and dependencies for Android NDK compatibility
-- [ ] Cross-compile the recovered guest code for AArch64
-- [ ] Implement Android lifecycle, memory, filesystem and threading support where needed
-- [ ] Connect Vulkan presentation to an Android native window and check mobile GPU feature requirements
-- [ ] Implement audio and touchscreen controller mapping
-- [ ] Build standalone launcher and APK using user-provided game data
-- [ ] Validate first frame, main menu and actual gameplay on physical devices
-- [ ] Profile performance, targeting 30 FPS where feasible
+| Milestone | Status |
+| --- | --- |
+| Android NDK cross-compilation | ARM64 APK built |
+| Native window and Vulkan initialization | Achieved |
+| NativeXRenderer / DiligentCore integration | Early gameplay reached |
+| Launcher, folder management and touchscreen controls | Implemented; further validation needed |
+| APK048 | Intended first alpha candidate; final testing pending |
+| APK049–055 | Experimental renderer and launcher changes; not the selected release baseline |
+| Correct flickering / missing geometry | Open |
+| Stable 20–30 FPS where hardware permits | Target, not achieved |
 
-Initial planned test device: Honor X6c (Mali-G52 MC2). Mobile compatibility and performance have not yet been demonstrated.
+### Current priorities
+
+- [x] Reach original main menu on Android
+- [x] Reach early campaign gameplay on physical hardware
+- [x] Add graphics presets, resolution and performance controls
+- [ ] Verify release candidate, audio, controls, saves and lifecycle
+- [ ] Diagnose render-target aliasing, depth/resolve and draw-state discrepancies
+- [ ] Profile CPU and Vulkan workload using a consistent gameplay scene
+- [ ] Validate actual engine-level graphics reductions
+- [ ] Review distributable source and dependency licenses
+- [ ] Document reproducible builds and broaden GPU compatibility
+
+Test device: HONOR X6c (Mali-G52 MC2). Earlier gameplay was approximately 1–6 FPS even at 256×144, with flickering. These are observations, not controlled benchmark results.
+
+See [issue #1](https://github.com/PopeyeP1ay/Dead-Island-Riptide-Recompiled/issues/1) for the active renderer investigation.
 
 ## Scope
 
-The opening level is playable in the development build; full campaign compatibility is not yet established. Android is a development target, not an available release. Online multiplayer is not verified. This repository currently documents progress; it does not include the original game or a ready-to-run build.
+The opening level is playable in the development build; full campaign compatibility is not yet established. Android has reached early gameplay; a public APK release is pending final testing and redistribution review. Online multiplayer is not verified. This repository currently documents progress; it does not include the original game or a ready-to-run build.
 
 See [README](README.md) for project overview and credits.
